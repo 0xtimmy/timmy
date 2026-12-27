@@ -30,15 +30,21 @@ body {
 
 .page {
   display: grid;
-  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 2rem;
+  width: min(100%, 96rem);
+  margin-inline: auto;
   min-height: 100svh;
   padding: var(--page-gutter);
 }
 
-.notice {
+.notice,
+.work {
   position: relative;
   z-index: 1;
-  width: min(var(--notice-width), 100%);
+  width: 100%;
+  min-width: 0;
   margin: 0;
   border: 1px solid currentColor;
   background: rgb(251 251 251 / 92%);
@@ -47,17 +53,22 @@ body {
 }
 
 .status,
-.current {
+.current,
+.work-header,
+.work-content {
   padding: var(--notice-padding);
 }
 
-.status {
+.status,
+.work-header {
   border-bottom: 1px solid currentColor;
 }
 
 .eyebrow,
 .location,
 h1,
+h2,
+.citation,
 .subtitle,
 ul {
   margin: 0;
@@ -129,6 +140,64 @@ li::marker {
 
 .detail-marker {
   user-select: none;
+}
+
+.work {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100svh - 2 * var(--page-gutter) - 0.5rem);
+}
+
+.work-header {
+  flex: 0 0 auto;
+}
+
+.work-content {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.work-content:focus-visible {
+  outline: 2px solid #5e4017;
+  outline-offset: -6px;
+}
+
+.work-content .citation + .citation {
+  margin-top: 2rem;
+}
+
+.work h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.citation {
+  max-width: 65ch;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.citation a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+.citation a:hover {
+  color: #5e4017;
+}
+
+.citation a:focus-visible {
+  outline: 2px solid #5e4017;
+  outline-offset: 4px;
+}
+
+@media (min-width: 64rem) {
+  .page {
+    grid-template-columns: min(var(--notice-width), 38%) minmax(0, 1fr);
+    align-items: start;
+  }
 }
 
 .sketch {

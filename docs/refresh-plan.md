@@ -82,3 +82,32 @@ documented in this repository.
 - [x] Center the card over a full-viewport responsive animation.
 - [ ] Revisit copy as research and work affiliations change.
 - [ ] Upgrade p5 separately if the benefit justifies visual regression work.
+
+## Work card — approved scope
+
+Add a second card titled "Work" with a linked citation for Daniel Barter et al.
+(2026), *Machine-learning decoders for fusion-based quantum computing in real
+time*, arXiv:2611.13630 (PRISM). Preserve the existing status copy and animation.
+On wide screens, keep the status card on the left and give the Work card the
+remaining, larger column. On narrow screens, stack Work beneath status and
+allow natural page scrolling. Match the existing borders, background, and
+shadow; provide a visible keyboard focus style for the citation link.
+
+Update current layout and external-link documentation, run `npm run check`,
+and smoke-check the served page. Browser validation depends on available
+browser access.
+
+## Work card scrolling — approved scope
+
+Cap the Work card to the viewport height minus page gutters and shadow space.
+Keep its heading outside a shrinking, independently scrollable citation area.
+Make that area keyboard-focusable and labelled, with a visible focus outline.
+Retain page scrolling for the stacked mobile layout. Validate overflow using
+repeated copies of the existing citation, then restore the single real entry.
+
+Implemented the height cap and focusable scroll region. `npm run check` and
+`git diff --check` pass. A temporary preview at `out/scroll-test.html` repeated
+the citation 12 times; HTTP smoke checking confirmed all copies were served.
+The preview was removed after review; the authored page retains one citation.
+Interactive scroll and keyboard verification remains pending because browser
+control is unavailable.

@@ -1,7 +1,14 @@
 # Timmy's Personal Website
 
-A deliberately small static website: one concise status notice centered over a
-full-viewport generative p5.js animation.
+A deliberately small static website: two cards centered over the unchanged
+full-viewport generative p5.js animation. Wide screens place status on the left
+and a wider Work card on the right; narrow screens place Work below status.
+
+Work contains Daniel Barter et al. (2026), [Machine-learning decoders for
+fusion-based quantum computing in real time](https://arxiv.org/abs/2611.13630).
+This is the rendered page's one ordinary citation link; it makes no automatic
+external requests. The page has no email addresses, social profiles, remote
+fonts, analytics, or API calls.
 
 Live at [timmy.sh](https://timmy.sh).
 
@@ -27,7 +34,7 @@ the deployable site to the ignored `out/` directory.
 
 ## Project map
 
-- `index.html`: document structure and status copy
+- `index.html`: document structure, status copy, and Work citation
 - `src/main.ts`: page entry point and animation lifecycle
 - `src/sketch.ts`: typed p5 animation
 - `src/styles.css`: layout and presentation
