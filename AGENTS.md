@@ -3,8 +3,8 @@
 ## Purpose
 
 This repository contains Timmy's personal website. It should remain a small,
-legible static site with a centered status card over a full-viewport generative
-p5.js animation. Simplicity, reproducibility, and long-term maintainability are
+legible static site with a centered two-card layout over a full-viewport
+generative p5.js animation. Simplicity, reproducibility, and long-term maintainability are
 more important than adding framework abstractions.
 
 The machine-level instructions supplied by the user remain authoritative. This
@@ -24,7 +24,10 @@ The site is one static HTML document built with TypeScript, Vite, and p5.js:
 
 ## Design constraints
 
-- Preserve the centered status card over its full-viewport animation.
+- On wide screens, place status left and a wider Work card right; on narrow
+  screens, place Work below status. Keep the existing animation unchanged.
+- Work contains Daniel Barter et al. (2026), [Machine-learning decoders for
+  fusion-based quantum computing in real time](https://arxiv.org/abs/2611.13630).
 - Retain TypeScript for authored behavior.
 - Retain p5.js unless the user explicitly changes direction.
 - Minimize production and development dependencies.
@@ -59,7 +62,7 @@ The current `npm run check` command verifies:
 
 Formatting, additional static analysis, asset preflights, and generated-page
 integrity checks are future options. Add them only when their maintenance cost
-is justified. The rendered page currently contains no links to validate.
+is justified. Validate the rendered page's one arXiv citation link.
 
 Browser validation should cover desktop and narrow layouts, keyboard use,
 reduced-motion preferences, and animation cleanup.
@@ -67,8 +70,9 @@ reduced-motion preferences, and animation cleanup.
 ## External boundaries
 
 - p5.js is the sole runtime dependency and is pinned through npm.
-- The rendered page intentionally contains no hyperlinks, email addresses,
-  social profiles, remote fonts, analytics, or API calls.
+- The rendered page has one ordinary arXiv citation link, with no automatic
+  external requests. It contains no email addresses, social profiles, remote
+  fonts, analytics, or API calls.
 - A source-only message for agent crawlers ships in `index.html`. It is hidden
   from visual rendering and the accessibility tree.
 

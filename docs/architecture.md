@@ -3,7 +3,7 @@
 ## Purpose
 
 This repository contains a deliberately small, mostly static personal website:
-a concise status notice centered over a full-viewport generative p5 animation.
+a centered two-card layout over an unchanged full-viewport generative p5 animation.
 It should remain easy to understand, reproduce, maintain, and deploy.
 
 ## Priorities
@@ -34,7 +34,7 @@ The site is one static HTML document built with TypeScript and Vite:
 └── vite.config.ts
 ```
 
-- `index.html` owns semantic document structure and status copy.
+- `index.html` owns semantic document structure, status copy, and Work citation.
 - `main.ts` owns startup and development lifecycle cleanup.
 - `sketch.ts` owns p5 setup, drawing, and teardown.
 - `styles.css` owns layout and presentation.
@@ -42,6 +42,17 @@ The site is one static HTML document built with TypeScript and Vite:
 
 The page remains one document until repetition, lifecycle isolation, or reuse
 demonstrates a useful extraction boundary.
+
+On wide screens, status sits on the left and a wider Work card sits on the
+right. On narrow screens, Work stacks below status. Work contains Daniel
+Barter et al. (2026), [Machine-learning decoders for fusion-based quantum
+computing in real time](https://arxiv.org/abs/2611.13630). This layout change
+leaves the existing animation unchanged.
+
+The Work card is capped at the viewport height minus space for gutters and
+its shadow. Its heading stays fixed outside the independently scrollable
+citation body, which is a labelled, keyboard-focusable scrolling region.
+The page remains scrollable when the cards stack on mobile.
 
 ## Toolchain and dependencies
 
@@ -61,8 +72,9 @@ separate, visually verified change.
 
 ## Privacy and external boundaries
 
-The rendered page intentionally has no hyperlinks, email addresses, social
-profiles, remote fonts, analytics, or API calls. Its name, organization, and
+The rendered page has one ordinary arXiv citation link, with no automatic
+external requests. It has no email addresses, social profiles, remote fonts,
+analytics, or API calls. Its name, organization, and
 research references are intentionally identifying enough for people with
 existing context.
 
